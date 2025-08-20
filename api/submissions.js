@@ -1,0 +1,2 @@
+import pool from './_db.js';import {json,requireAdmin} from './_util.js';
+export default async function handler(req,res){if(req.method==='OPTIONS')return json(res,200,{ok:true});try{requireAdmin(req);const {rows}=await pool.query('SELECT id,name,email,message,created_at FROM submissions ORDER BY created_at DESC LIMIT 200');return json(res,200,{ok:true,rows});}catch(err){return json(res,err.status||500,{ok:false,error:err.message});}}

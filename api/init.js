@@ -1,0 +1,2 @@
+import pool from './_db.js';import {json,requireAdmin} from './_util.js';
+export default async function handler(req,res){if(req.method==='OPTIONS')return json(res,200,{ok:true});try{requireAdmin(req);await pool.query("CREATE TABLE IF NOT EXISTS submissions (id SERIAL PRIMARY KEY,name TEXT,email TEXT,message TEXT,created_at TIMESTAMPTZ DEFAULT NOW());");return json(res,200,{ok:true});}catch(err){return json(res,err.status||500,{ok:false,error:err.message});}}
